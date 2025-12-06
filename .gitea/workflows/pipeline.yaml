@@ -1,0 +1,35 @@
+name: Trabalho de Gerenciamento de Software
+run-name: ${{ gitea.actor }} está rodando CI/CD 🚀
+
+on: [push]
+
+jobs:
+  # --- ETAPA 1: TESTE ---
+  testar-projeto:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código do repositório (Checkout)
+        uses: actions/checkout@v3
+
+      - name: Configurar Python
+        uses: actions/setup-python@v3
+        with:
+          python-version: "3.9"
+
+      - name: Rodar Testes Automatizados
+        run: |
+          echo "Iniciando testes..."
+          python test_app.py
+          echo "Testes passaram com sucesso!"
+
+  # --- ETAPA 2: DEPLOY (Só roda se o teste passar) ---
+  deploy-producao:
+    needs: testar-projeto # <--- ISSO GARANTE A ORDEM
+    runs-on: ubuntu-latest
+    steps:
+      - name: Executar Deploy
+        run: |
+          echo "O teste passou! Iniciando Deploy..."
+          echo "Conectando ao servidor..."
+          echo "Copiando novos arquivos..."
+          echo "DEPLOY FINALIZADO COM SUCESSO! ✅"
